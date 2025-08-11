@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản trị - Đăng nhập</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f2f2f2; padding: 50px; }
+        .box {
+            max-width: 420px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+        input { width: 100%; padding: 10px; margin: 10px 0; font-size: 1em; }
+        button { width: 100%; padding: 10px; background: #1b67b0; color: white; border: none; font-size: 1em; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>🔑 Quản trị — Nhập mật khẩu mặc định</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <ul>
+            {% for category, message in messages %}
+              <li style="color: {{ 'red' if category == 'error' else 'green' }};">{{ message }}</li>
+            {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="password" name="password" placeholder="Nhập mật khẩu mặc định (admin)..." required autofocus>
+            <button type="submit">Xác thực</button>
+        </form>
+
+        <div style="margin-top:12px; font-size:0.95em; color:#555;">
+            Sau khi xác thực thành công, bạn sẽ được chuyển tới form để đặt mật khẩu tạm mới.
+        </div>
+    </div>
+</body>
+</html>

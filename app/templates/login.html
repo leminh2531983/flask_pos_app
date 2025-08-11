@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng nhập</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f2f2f2; padding: 50px; }
+        .login-box {
+            max-width: 400px; margin: auto; background: white;
+            padding: 20px; border-radius: 8px; box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+        input { width: 100%; padding: 10px; margin: 10px 0; font-size: 1em; }
+        button { width: 100%; padding: 10px; background: #28c76f; color: white; border: none; font-size: 1em; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>🔐 Đăng nhập</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <ul>
+            {% for category, message in messages %}
+              <li style="color: {{ 'red' if category == 'error' else 'green' }};">{{ message }}</li>
+            {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="password" name="password" placeholder="Nhập mật khẩu..." required>
+            <button type="submit">Đăng nhập</button>
+        </form>
+    </div>
+</body>
+</html>
